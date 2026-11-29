@@ -769,8 +769,8 @@ export default function App() {
   // Le plateau doit tenir dans la hauteur de l'ecran, sinon les dernieres rangees
   // passent sous le pli et on joue a l'aveugle. 10 colonnes + 9 gouttieres de 3px.
   const boardWidth = isFullscreen
-    ? "min(467px, calc(100vw - 2rem), calc((100vh - 153px) / 2 + 27px))"
-    : "min(347px, calc(100vw - 2rem), calc((100vh - 265px) / 2 + 27px))";
+    ? "min(520px, calc(100vw - 2rem), calc((100dvh - 160px) / 2 + 27px))"
+    : "min(420px, calc(100vw - 2rem), calc((100dvh - 320px) / 2 + 27px))";
   const inDanger = statusState === "running" && Engine.isInDanger(boardRef.current);
 
   const particles = useMemo(

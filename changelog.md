@@ -3,6 +3,11 @@
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage
 [SemVer](https://semver.org/lang/fr/).
 
+## [1.1.1] 2026-08-02
+
+### Modifie
+- Le plateau est dimensionne sur la hauteur reelle de l'ecran : il grandit jusqu'a 420 px de large et ne provoque plus de defilement sur un portable 1440 x 900.
+
 ## [1.1.0] 2026-08-02
 
 ### Ajouté
