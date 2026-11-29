@@ -395,9 +395,11 @@ export default function App() {
       clearLockTimer();
       Audio.stopMusic();
       Audio.stopAmbience();
+      Audio.playPause();
     } else {
       const speed = Math.max(30, Engine.getDropSpeed(levelRef.current) / difficultyRef.current.speedMult);
       dropIntervalRef.current = setInterval(() => gameTickRef.current(), speed);
+      Audio.playResume();
       Audio.startMusic(levelRef.current);
       Audio.updateAmbienceLevel(levelRef.current);
       startTimeRef.current = Date.now() - elapsedMsRef.current;
@@ -878,7 +880,7 @@ export default function App() {
             <div className="space-y-3.5 text-sm leading-relaxed text-slate-300">
               <p><strong className="text-cyan-300">Stack :</strong> React 19, TypeScript 5.9, Tailwind CSS 4, Vite 7, compilé en un seul fichier HTML, aucune dépendance chargée depuis l'extérieur.</p>
               <p><strong className="text-cyan-300">Graphismes :</strong> aucun Canvas ni sprite, la grille est une simple grille CSS de <code>&lt;div&gt;</code>, une par cellule, colorée avec un dégradé conique Tailwind propre à chaque piece. La lueur des pieces et de l'écran vient de <code>box-shadow</code> et de filtres CSS, pas d'un moteur de rendu.</p>
-              <p><strong className="text-cyan-300">Musique &amp; sons :</strong> entièrement synthétisés en direct avec l'API Web Audio (oscillateurs), aucun fichier audio chargé. La musique s'adapte au niveau, avec des basses de tension et un battement de cœur qui accélère quand la pile de pieces approche du sommet.</p>
+              <p><strong className="text-cyan-300">Musique &amp; sons :</strong> une boucle musicale MP3 locale (hetris-theme.mp3) sert de tapis sonore, complétée par des couches et des SFX synthétisés en direct avec l'API Web Audio (oscillateurs). La musique s'adapte au niveau, avec des basses de tension et un battement de cœur qui accélère quand la pile de pièces approche du sommet.</p>
               <p><strong className="text-cyan-300">Interactions :</strong> clavier et boutons tactiles (flèches, espace pour la chute rapide, X/Z pour tourner, C pour la réserve). Le maintien d'une touche de déplacement utilise un DAS (délai avant répétition de 170 ms, puis répétition toutes les 50 ms), comme les vrais jeux de chute de pieces.</p>
               <p><strong className="text-cyan-300">Architecture :</strong> la logique pure (plateau, pieces, collisions, score) vit dans un module séparé sans aucune dépendance au DOM, entièrement testable hors navigateur ; l'affichage et les contrôles vivent dans le composant React.</p>
               <p><strong className="text-cyan-300">Algorithmes notables :</strong> tirage des pieces par « sac de 7 » (les 7 formes mélangées une fois, jamais deux fois la même piece coup sur coup au-delà d'un sac), rotation par matrice avec correction de position façon SRS (11 décalages testés dans l'ordre pour éviter qu'une piece bloque contre un mur ou un tas), piece fantôme calculée en simulant sa chute jusqu'à collision.</p>

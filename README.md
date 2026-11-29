@@ -61,7 +61,7 @@ Sur mobile, six boutons sous le plateau font la même chose.
 - Les 4 prochaines pièces affichées, tirage par sac de 7 mélangé
 - Lock delay : un court instant pour rectifier une pièce posée au sol
 - Déplacement latéral continu si tu gardes la flèche appuyée
-- Musique et ambiance générées à la volée en Web Audio, qui évoluent avec le niveau
+- Boucle musicale MP3 locale (`public/assets/audio/hetris-theme.mp3`) et SFX synthétisés en Web Audio, avec une ambiance qui évolue avec le niveau
 - Alerte visuelle et sonore quand la pile devient inquiétante
 - Record perso gardé en local
 - Plein écran, volume, coupure du son
@@ -80,7 +80,7 @@ hetris-game-development/
     ├── main.tsx        # point d'entrée React
     ├── App.tsx         # tout l'UI, le HUD, la boucle, les entrées
     ├── engine.ts       # la logique pure : pièces, rotations, collisions, score
-    ├── audio.ts        # synthèse Web Audio (SFX + musique)
+    ├── audio.ts        # boucle MP3 locale + synthèse Web Audio (SFX + couches)
     ├── index.css       # Tailwind + keyframes
     └── utils/cn.ts     # helper de classes
 ```

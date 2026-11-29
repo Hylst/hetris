@@ -3,6 +3,7 @@ let masterGain: GainNode | null = null;
 let musicTimeout: ReturnType<typeof setTimeout> | null = null;
 let ambienceInterval: ReturnType<typeof setInterval> | null = null;
 let heartbeatInterval: ReturnType<typeof setInterval> | null = null;
+let musicEl: HTMLAudioElement | null = null;
 let muted = false;
 let volume = 0.7;
 let currentMusicBeat = 0;
@@ -122,14 +123,33 @@ export function resumeAudio() {
   applyMasterGain();
 }
 
+function updateMusicVolume() {
+  if (!musicEl) return;
+  musicEl.volume = muted ? 0 : Math.max(0, Math.min(1, volume * 0.34));
+}
+
+function ensureMusicElement() {
+  if (musicEl) return musicEl;
+  musicEl = new Audio("./assets/audio/hetris-theme.mp3");
+  musicEl.loop = true;
+  musicEl.preload = "auto";
+  musicEl.addEventListener("error", () => {
+    // La musique est un bonus : son absence ne bloque pas le jeu.
+  });
+  updateMusicVolume();
+  return musicEl;
+}
+
 export function setMuted(value: boolean) {
   muted = value;
   applyMasterGain();
+  updateMusicVolume();
 }
 
 export function setVolume(value: number) {
   volume = Math.max(0, Math.min(1, value));
   applyMasterGain();
+  updateMusicVolume();
 }
 
 export function playMove() {
@@ -191,6 +211,14 @@ export function playHold() {
   tone({ freq: 330, endFreq: 550, duration: 0.11, gain: 0.075, type: "triangle" });
 }
 
+export function playPause() {
+  tone({ freq: 440, endFreq: 220, duration: 0.12, gain: 0.06, type: "square" });
+}
+
+export function playResume() {
+  tone({ freq: 330, endFreq: 660, duration: 0.12, gain: 0.06, type: "triangle" });
+}
+
 export function playDanger() {
   const ctx = getCtx();
   const now = ctx.currentTime;
@@ -208,8 +236,19 @@ export function playDanger() {
 
 // La zicmu de fond. Rien de pre-enregistre, tout est synthetise au vol.
 export function startMusic(level = 1) {
-  stopMusic();
+  if (musicTimeout) {
+    clearTimeout(musicTimeout);
+    musicTimeout = null;
+  }
   currentMusicBeat = 0;
+  const theme = ensureMusicElement();
+  if (theme.paused) {
+    theme.currentTime = 0;
+    updateMusicVolume();
+    void theme.play().catch(() => {
+      // L'autoplay peut etre refuse avant le premier geste ; le bouton Jouer le deverrouille.
+    });
+  }
   const ctx = getCtx();
 
   // Plus le niveau monte, plus la gamme devient tendue
@@ -310,6 +349,9 @@ export function stopMusic() {
   if (musicTimeout) {
     clearTimeout(musicTimeout);
     musicTimeout = null;
+  }
+  if (musicEl) {
+    musicEl.pause();
   }
 }
 
