@@ -1151,7 +1151,7 @@ export default function App() {
           )}
 
           {/* boutons tactiles */}
-          <div className="mt-4 grid grid-cols-6 gap-2 lg:hidden">
+          <div className="mt-4 grid grid-cols-3 gap-2 lg:hidden">
             {[
               { label: "←", name: "Déplacer à gauche", fn: () => move(-1) },
               { label: "↓", name: "Descente lente", fn: () => softDrop() },
@@ -1163,10 +1163,6 @@ export default function App() {
               <button
                 key={btn.label}
                 aria-label={btn.name}
-                onTouchStart={(e) => {
-                  e.preventDefault();
-                  btn.fn();
-                }}
                 onClick={btn.fn}
                 className={cn(
                   "select-none touch-manipulation rounded-xl py-4 text-lg font-black active:scale-95",
