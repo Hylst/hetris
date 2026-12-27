@@ -879,7 +879,7 @@ export default function App() {
             <h3 className="mb-4 text-2xl font-black text-white">Comment ce jeu a été fait</h3>
             <div className="space-y-3.5 text-sm leading-relaxed text-slate-300">
               <p><strong className="text-cyan-300">Stack :</strong> React 19, TypeScript 5.9, Tailwind CSS 4, Vite 7, compilé en un seul fichier HTML, aucune dépendance chargée depuis l'extérieur.</p>
-              <p><strong className="text-cyan-300">Graphismes :</strong> aucun Canvas ni sprite, la grille est une simple grille CSS de <code>&lt;div&gt;</code>, une par cellule, colorée avec un dégradé conique Tailwind propre à chaque piece. La lueur des pieces et de l'écran vient de <code>box-shadow</code> et de filtres CSS, pas d'un moteur de rendu.</p>
+              <p><strong className="text-cyan-300">Graphismes générés par IA :</strong> aucun Canvas ni sprite, la grille est une simple grille CSS de <code>&lt;div&gt;</code>, une par cellule, colorée avec un dégradé conique Tailwind propre à chaque piece. La lueur des pieces et de l'écran vient de <code>box-shadow</code> et de filtres CSS, pas d'un moteur de rendu.</p>
               <p><strong className="text-cyan-300">Musique &amp; sons :</strong> une boucle musicale MP3 locale (hetris-theme.mp3) sert de tapis sonore, complétée par des couches et des SFX synthétisés en direct avec l'API Web Audio (oscillateurs). La musique s'adapte au niveau, avec des basses de tension et un battement de cœur qui accélère quand la pile de pièces approche du sommet.</p>
               <p><strong className="text-cyan-300">Interactions :</strong> clavier et boutons tactiles (flèches, espace pour la chute rapide, X/Z pour tourner, C pour la réserve). Le maintien d'une touche de déplacement utilise un DAS (délai avant répétition de 170 ms, puis répétition toutes les 50 ms), comme les vrais jeux de chute de pieces.</p>
               <p><strong className="text-cyan-300">Architecture :</strong> la logique pure (plateau, pieces, collisions, score) vit dans un module séparé sans aucune dépendance au DOM, entièrement testable hors navigateur ; l'affichage et les contrôles vivent dans le composant React.</p>
@@ -1112,7 +1112,7 @@ export default function App() {
                       ça tombe bien
                     </p>
                     <p className="mt-4 text-sm uppercase tracking-widest text-slate-400">
-                      Créé par Hylst - Geoffroy avec l&apos;aide d&apos;une IA
+                      Créé par Hylst - Geoffroy avec l&apos;aide d&apos;une IA · Graphismes générés par IA
                     </p>
                   </>
                 ) : (
@@ -1338,6 +1338,8 @@ export default function App() {
                 Créé par <span className="font-bold text-slate-300">Hylst - Geoffroy</span>
                 <br />
                 avec l&apos;aide d&apos;une IA
+                <br />
+                Graphismes générés par IA
               </div>
             )}
           </div>
