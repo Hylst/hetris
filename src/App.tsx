@@ -1111,7 +1111,7 @@ export default function App() {
                     <p className="mt-2 text-lg font-semibold lowercase tracking-wide text-cyan-200/70">
                       ça tombe bien
                     </p>
-                    <p className="mt-4 text-sm uppercase tracking-widest text-slate-400">
+                    <p className="mt-4 text-sm tracking-widest text-slate-400">
                       Créé par Hylst - Geoffroy avec l&apos;aide d&apos;une IA · Graphismes générés par IA
                     </p>
                   </>
